@@ -16,12 +16,6 @@ def train_and_save():
     joblib.dump(model, "model.pkl")      # <-- pickle file yahan banti hai
     return model
 
-# model.pkl hai to load karo, nahi hai to banao
-if os.path.exists("model.pkl"):
-    model = joblib.load("model.pkl")
-else:
-    model = train_and_save()
-
 # ---------- Inputs ----------
 study_hours = st.slider("Study hours", 0.0, 10.0, 5.0)
 attendance = st.slider("Attendance (%)", 40, 100, 75)
